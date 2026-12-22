@@ -5,59 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Job Match: a Chrome plug-in that tells me if a job is worth applying for</title>
 <meta name="description" content="I had a need, so I built a tool. Job Match scores any job posting against my CV out of 10, with honest reasons.">
+<meta name="theme-color" content="#111820">
 <style>
-  :root { --green: #1f5a4a; --text: #1d1d1f; --muted: #5f6368; --line: #e4e4e8; --bg: #fbfbfa; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  main { max-width: 900px; margin: 0 auto; padding: 48px 24px 72px; }
-  .kicker { color: var(--green); font-weight: 600; letter-spacing: .02em; margin: 0; }
-  h1 { font-size: 40px; line-height: 1.15; margin: 8px 0 12px; }
-  h2 { font-size: 24px; margin: 48px 0 8px; }
-  .lede { font-size: 20px; color: var(--muted); margin: 0 0 8px; }
-  a { color: var(--green); }
-  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start; margin-top: 32px; }
-  .shot { margin: 0; }
-  .mock-popup { width: 100%; max-width: 380px; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 30px rgba(0,0,0,.08); background: #fff; padding: 14px; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow-wrap: anywhere; }
-  .mock-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  .mock-header strong { font-size: 16px; }
-  .mock-settings { color: var(--green); text-decoration: underline; font-size: 13px; }
-  .mock-score { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
-  .mock-number { font-size: 40px; font-weight: 750; line-height: 1; }
-  .mock-number small { font-size: 18px; color: var(--muted); font-weight: 500; }
-  .mock-pass { display: inline-block; background: #a62c2c; color: white; border-radius: 20px; padding: 3px 12px; font-weight: 700; }
-  .mock-muted { color: var(--muted); font-size: 12px; }
-  .mock-popup h3 { font-size: 15px; margin: 0 0 7px; line-height: 1.4; }
-  .mock-popup p { margin: 0 0 12px; }
-  .mock-popup h4 { font-size: 13px; color: var(--muted); letter-spacing: .04em; margin: 12px 0 5px; }
-  .mock-popup ul { margin: 0; padding-left: 18px; }
-  .mock-popup li { margin: 5px 0; }
-  .shot figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; max-width: 380px; }
-  ul, ol { padding-left: 22px; }
-  li { margin: 6px 0; }
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
-  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
-  .card h3 { margin: 0 0 6px; font-size: 17px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .button { display: inline-block; background: var(--green); color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 10px; font-weight: 600; margin-top: 8px; }
-  code { background: #f0f0ee; padding: 1px 6px; border-radius: 5px; font-size: 15px; }
-  footer { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
-  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .cards { grid-template-columns: 1fr; } h1 { font-size: 32px; } }
-</style>
-</head>
-<body>
-<main>
-  <p class="kicker">Side project · December 2026</p>
-  <h1>Job Match</h1>
-  <p class="lede">I had a need, so I built a tool. Job Match is a Chrome plug-in that reads the job posting in front of me and tells me, in about 30 seconds, whether it's worth applying for, and why.</p>
+:root {
+  color-scheme: dark;
+  --bg: #111820; --panel: #19232e; --border: #31404d;
+  --text: #edf2f4; --muted: #aebdc7; --accent: #75d7be;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+a { color: var(--accent); text-underline-offset: 4px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 4px; }
+.wrap { width: min(1160px, calc(100% - 56px)); margin: 0 auto; }
+header { border-bottom: 1px solid var(--border); }
+.navigation { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 74px; flex-wrap: wrap; padding: 12px 0; }
+.brand { color: var(--text); font-weight: 700; text-decoration: none; letter-spacing: -.025em; font-size: 18px; }
+nav { display: flex; gap: 24px; flex-wrap: wrap; }
+nav a { text-decoration: none; font-size: 14px; color: var(--muted); }
+nav a:hover, footer a:hover { color: var(--accent); }
+.eyebrow { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .16em; color: var(--accent); margin: 0 0 16px; }
+h1 { font-size: clamp(43px, 7vw, 78px); letter-spacing: -.055em; line-height: 1.03; margin: 0 0 24px; font-weight: 720; }
+.primary { display: inline-block; border-radius: 7px; background: var(--accent); color: #10231f; font-size: 14px; font-weight: 700; padding: 10px 14px; text-decoration: none; }
+.primary:hover { background: #a1ebd8; }
+footer { border-top: 1px solid var(--border); color: var(--muted); padding: 25px 0 34px; font-size: 13px; }
+.footer-row { display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+footer a { color: var(--muted); }
+p,li,figcaption{color:var(--muted)}
+strong,li::marker{color:var(--text)}
+.back{display:inline-block;margin:30px 0 38px;font-size:14px;text-decoration:none}
+.back:hover,nav a:hover{text-decoration:underline}
+.intro,.story{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(32px,6vw,90px);align-items:start}
+.intro{padding-bottom:54px}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.55;margin:0}
+.actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:14px}
+.panel,.card,figure{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:26px;margin:0}
+.result{background:linear-gradient(120deg,#1d3338,#19232e)}
+.score{display:flex;align-items:center;gap:22px;margin-bottom:14px}
+.score b{color:var(--accent);font-size:54px;line-height:1}
+small{font-size:20px;color:var(--muted)}
+.track{background:#344651;border-radius:8px;height:7px;overflow:hidden}
+.track:before{content:"";display:block;background:var(--accent);height:100%;width:20%}
+.result p:last-child,.card p,section p:last-child{margin-bottom:0}
+section{border-top:1px solid var(--border);padding:44px 0;scroll-margin-top:10px}
+h2{font-size:clamp(26px,3vw,34px);letter-spacing:-.035em;margin:0 0 18px;line-height:1.2}
+h3{margin:0;font-size:20px;letter-spacing:-.025em}
+.story{align-items:start}
+figure{padding:16px}
+img{display:block;width:100%;border-radius:9px}
+figure{padding:clamp(16px,2vw,26px);background:linear-gradient(130deg,#1d3338,#19232e 55%);font-size:15px;line-height:1.5}
+.mock-header,.mock-score{display:flex;align-items:center;gap:20px}
+.mock-header{justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:14px;font-size:17px}
+.mock-settings,h4{font-size:12px;color:var(--accent);letter-spacing:.09em;text-transform:uppercase}
+.mock-number{font-size:52px;line-height:1;font-weight:750;color:var(--accent)}
+.mock-score{margin:22px 0}
+.mock-pass{background:#592e36;color:#ffbec3;padding:3px 13px;border-radius:22px;font-weight:bold}
+.mock-muted{font-size:13px;color:var(--muted);margin-top:4px}
+h4{margin-bottom:10px}
+.problem{border-top:1px solid var(--border);margin-top:38px;padding-top:30px}
+.features ul{max-width:80ch}
+figcaption{border-top:1px solid var(--border);padding-top:15px;font-size:14px;margin:14px 4px 0}
+li{margin-bottom:10px;padding-left:5px}
+ul,ol{padding-left:20px;margin-bottom:0}
+li::marker{color:var(--accent);font-weight:bold}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0}
+section>p{max-width:78ch}
+code{overflow-wrap:anywhere;color:var(--accent)}
+#try{margin:0 0 46px;padding:clamp(20px,4vw,44px)}
+#try ol{margin-top:24px}
+@media(max-width:820px){
+.intro,.story,.cards{grid-template-columns:1fr;gap:24px}
+.wrap{width:calc(100% - 36px)}
+.navigation{flex-direction:column;align-items:flex-start;gap:8px;padding:18px 0}
+nav{gap:16px}
+figure{max-width:540px;width:100%;justify-self:center}
+.back{margin:22px 0 28px}
+section{padding:32px 0}
+.panel,.card{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body><header>
+  <div class="wrap navigation">
+    <a class="brand" href="https://alistairbarclay.github.io/">Alistair Barclay</a>
+    <nav aria-label="Main navigation">
+      <a href="https://alistairbarclay.github.io/#projects">Projects</a>
+      <a href="https://alistairbarclay.com">Personal website</a>
+      <a href="https://github.com/AlistairBarclay">GitHub</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<a class="back" href="https://alistairbarclay.github.io/#projects">← Back to projects</a>
+<div class="intro"><div>
+<p class="eyebrow">Applied AI · Chrome extension · December 2026</p>
+<h1>Job Match</h1>
+<p class="lede">I had a need, so I built a tool. Job Match is a Chrome plug-in that reads the job posting in front of me and tells me, in about 30 seconds, whether it's worth applying for, and why.</p>
 
-  <div class="hero">
+  
+<div class="actions"><a class="primary" href="#try">Try Job Match ↓</a><a href="https://github.com/AlistairBarclay/job-match">View on GitHub ↗</a></div>
+<div class="problem">
     <div>
       <h2 style="margin-top:0">The problem</h2>
       <p>When I started job hunting, I fell into a routine. Find a posting, copy the description, paste it into Claude next to my CV, and ask for an honest score out of 10. It worked, and it saved me from a lot of applications I'd have regretted. But I was doing it dozens of times a week, and the copy and paste got old fast.</p>
       <p>Job sites have their own match scores, but they're generic. They don't know that three days a week in a city office means hours of commuting for me, that some roles would be a step backwards, or which requirements I can't honestly claim. The score I trusted was the one that knew my rules.</p>
       <p>So I turned that routine into a button.</p>
     </div>
-    <figure class="shot">
+    </div></div>
+<figure>
       <div class="mock-popup" aria-label="Illustrative Job Match result">
         <div class="mock-header"><strong>Job Match</strong><span class="mock-settings">Settings</span></div>
         <div class="mock-score"><div class="mock-number">2<small>/10</small></div><div><span class="mock-pass">Pass</span><div class="mock-muted">Off target</div></div></div>
@@ -72,8 +127,8 @@
         </ul>
       </div>
       <figcaption>An anonymised recreation of a real result. Job Match identified that a forward deployed title was actually a staff software engineering role requiring fluent German.</figcaption>
-    </figure>
-  </div>
+    </figure></div>
+<section class="features">
 
   <h2>What it does</h2>
   <ul>
@@ -84,28 +139,29 @@
     <li><strong>A memory of what I've scored</strong>, so it tells me when I've looked at a company before and whether I applied.</li>
   </ul>
 
-  <h2>How it works</h2>
+  </section>
+<section><h2>How it works</h2>
   <div class="cards">
-    <div class="card"><h3>1. Read the page</h3><p>When I click the icon, it pulls the job text from the page. It knows where the description sits on LinkedIn, Indeed, Greenhouse, Lever, Ashby and Workday, and I can highlight text on any other site.</p></div>
-    <div class="card"><h3>2. Ask Claude</h3><p>It sends the posting, my CV and my own written rules to Claude, Anthropic's AI model, and asks for the answer in a fixed format so the result is always laid out the same way.</p></div>
-    <div class="card"><h3>3. Show the verdict</h3><p>The score, the reasons and the catches appear in the popup. It keeps working in the background, so I can close it and come back.</p></div>
+    <div class="card"><p class="eyebrow">Step 01</p><h3>Read the page</h3><p>When I click the icon, it pulls the job text from the page. It knows where the description sits on LinkedIn, Indeed, Greenhouse, Lever, Ashby and Workday, and I can highlight text on any other site.</p></div>
+    <div class="card"><p class="eyebrow">Step 02</p><h3>Ask Claude</h3><p>It sends the posting, my CV and my own written rules to Claude, Anthropic's AI model, and asks for the answer in a fixed format so the result is always laid out the same way.</p></div>
+    <div class="card"><p class="eyebrow">Step 03</p><h3>Show the verdict</h3><p>The score, the reasons and the catches appear in the popup. It keeps working in the background, so I can close it and come back.</p></div>
   </div>
   <p>The rules are the part that matters. They're plain sentences anyone can edit, like "say how many office days the job asks for and what that means in commuting time", or "a missed hard requirement caps the score at 5". That turns a generic AI score into my score.</p>
 
-  <h2>How I built it</h2>
+  </section><section><h2>How I built it</h2>
   <p>I'm not a developer, and I didn't pretend to be one here. I designed the tool the way I'd scope a customer project: start from the workflow I was already doing by hand, write down the rules, decide what a good answer looks like, then automate it. Claude wrote the code from that spec, and I check its scores against my own judgement on real job postings.</p>
   <p>That's the same approach I take to AI with customers. The value isn't in the model. It's in knowing the process well enough to tell it exactly what good looks like.</p>
 
-  <h2>Privacy</h2>
+  </section><section><h2>Privacy</h2>
   <ul>
     <li>The API key, CV, rules and history stay in Chrome on your own computer. Nothing is sent to me.</li>
     <li>When you press Score, the page text, your CV and your rules go to Anthropic's API, and nowhere else.</li>
     <li>It only reads a page when you click its icon on that page.</li>
   </ul>
 
-  <h2>Try it</h2>
+  </section><section class="panel" id="try"><h2>Try it</h2>
   <p>Job Match is free to download and use. It connects to Claude through your own Anthropic API key. Each analysis uses AI tokens, with usage billed by Anthropic according to your API account and any available credits. Claude chat subscriptions do not generally include API usage. The popup shows the estimated usage cost so you can stay in control.</p>
-  <a class="button" href="job-match-extension-public.zip">Download Job Match (zip)</a>
+  <a class="primary" href="job-match-extension-public.zip">Download Job Match (zip)</a>
   <ol>
     <li>Unzip it and put the folder somewhere it can stay, like Documents.</li>
     <li>In Chrome, go to <code>chrome://extensions</code> and turn on <strong>Developer mode</strong>.</li>
@@ -114,7 +170,4 @@
     <li>Open a job posting, click the icon and press <strong>Score this job</strong>.</li>
   </ol>
 
-  <footer>Made by Alistair Barclay. <a href="https://alistairbarclay.com">alistairbarclay.com</a></footer>
-</main>
-</body>
-</html>
+  </section></main><footer><div class="wrap footer-row"><span>Built by Alistair Barclay.</span><span><a href="https://apps.alistairbarclay.com">Apps</a> &nbsp;·&nbsp; <a href="https://github.com/AlistairBarclay">GitHub profile</a></span></div></footer></body></html>
